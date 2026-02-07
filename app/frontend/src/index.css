@@ -1,0 +1,113 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #f2f2f2;
+    --bg-card: #fff;
+    --bg-input: #f2f2f2;
+    --bg-example: #f0f0f0;
+    --bg-header: #222222;
+    --bg-hover: #f3f4f6;
+    --bg-thought: #e9e9e9;
+    --bg-prop: #d7d7d7;
+    --text-primary: #1a1a1a;
+    --text-secondary: #555;
+    --text-muted: #666;
+    --text-example: #444;
+    --border-color: #e0e0e0;
+    --answer-bg: rgb(249, 249, 249);
+    --modal-bg: #fff;
+    --modal-cancel-bg: #f3f4f6;
+    --modal-cancel-text: #374151;
+    --modal-cancel-hover: #e5e7eb;
+    --citation-bg: #d1dbfa;
+    --citation-text: #123bb6;
+    --citation-bg-subtle: #f4f6ff;
+    --input-placeholder: #605e5c;
+    --user-msg-bg: #e8ebfa;
+    color-scheme: light;
+}
+
+[data-theme="dark"] {
+    --bg-primary: #1a1a2e;
+    --bg-card: #16213e;
+    --bg-input: #1e2a45;
+    --bg-example: #1e2a45;
+    --bg-header: #0f0f1a;
+    --bg-hover: #1e2a45;
+    --bg-thought: #1e2a45;
+    --bg-prop: #2a3a5c;
+    --text-primary: #e8e8e8;
+    --text-secondary: #aaa;
+    --text-muted: #999;
+    --text-example: #ccc;
+    --border-color: #2a3a5c;
+    --answer-bg: #16213e;
+    --modal-bg: #16213e;
+    --modal-cancel-bg: #1e2a45;
+    --modal-cancel-text: #ccc;
+    --modal-cancel-hover: #2a3a5c;
+    --citation-bg: #2a3a6c;
+    --citation-text: #8eb4ff;
+    --citation-bg-subtle: #1e2a45;
+    --input-placeholder: #9ca3af;
+    --user-msg-bg: #2a3a5c;
+    --error-text: #f87171;
+    color-scheme: dark;
+}
+
+html {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s, color 0.3s;
+    font-size: 12px; /* Root font size for 320px width screens */
+    font-family:
+        "Segoe UI",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Roboto",
+        "Oxygen",
+        "Ubuntu",
+        "Cantarell",
+        "Fira Sans",
+        "Droid Sans",
+        "Helvetica Neue",
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+#root {
+    height: 100%;
+}
+
+@media (min-width: 480px) {
+    html {
+        font-size: 13px; /* Slightly larger font size for larger phones */
+    }
+}
+
+@media (min-width: 600px) {
+    html {
+        font-size: 14px; /* Adjust for small tablets and large phones in landscape */
+    }
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 15px; /* Suitable for medium tablets */
+    }
+}
+
+@media (min-width: 992px) {
+    html {
+        font-size: 16px; /* Standard size for desktops */
+    }
+}

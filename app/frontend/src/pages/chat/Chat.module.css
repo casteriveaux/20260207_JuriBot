@@ -1,0 +1,258 @@
+.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-top: 1rem;
+}
+
+.chatRoot {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    min-height: 0;
+    min-width: 0;
+    transition: margin-left 0.2s ease;
+}
+
+.chatRootWithHistory {
+    margin-left: 300px;
+    width: calc(100% - 300px);
+}
+
+.chatContainer {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-height: calc(100vh - 10rem);
+    min-width: 0;
+}
+
+.chatEmptyState {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-height: 64rem;
+    padding-top: 1rem;
+}
+
+.chatEmptyStateTitle {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+}
+
+.chatEmptyStateSubtitle {
+    font-weight: 400;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    text-align: center;
+    max-width: 28rem;
+}
+
+.chatMessageStream {
+    flex-grow: 1;
+    max-height: 64rem;
+    width: 100%;
+    overflow-y: auto;
+    padding: 0 2rem;
+    display: flex;
+    flex-direction: column;
+    resize: horizontal;
+    min-width: 0;
+    scrollbar-width: thin;
+}
+
+.chatMessageStream::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chatMessageStream::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chatMessageStream::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+}
+
+.chatMessageStream::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.chatMessageGpt {
+    margin-bottom: 1.25rem;
+    max-width: 100%;
+    display: flex;
+}
+
+.chatMessageGptMinWidth {
+    max-width: 31.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.chatInput {
+    position: sticky;
+    bottom: 0;
+    flex: 0 0 auto;
+    padding: 1rem;
+    width: 100%;
+    max-width: 64.25rem;
+    background: var(--bg-input);
+}
+
+.chatAnalysisPanel {
+    flex: 2;
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: 85vh;
+    margin-left: 1.25rem;
+    margin-right: 1.25rem;
+    min-width: 0;
+    max-width: 45%;
+    scrollbar-width: thin;
+}
+
+.chatAnalysisPanel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chatAnalysisPanel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chatAnalysisPanel::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+}
+
+.chatAnalysisPanel::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.chatSettingsSeparator {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.9375rem;
+}
+
+.loadingLogo {
+    font-size: 1.75rem;
+}
+
+.commandsSplitContainer {
+    display: flex;
+    justify-content: space-between;
+}
+
+.commandsContainer {
+    display: flex;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    align-self: flex-end;
+}
+
+.commandButton {
+    margin-bottom: 1.25rem;
+}
+
+/* Stack chat and citations vertically on tablet/phone */
+@media (max-width: 991px) {
+    .chatRoot {
+        flex-direction: column;
+        overflow-y: auto;
+        max-height: calc(100vh - 8rem);
+        scrollbar-width: thin;
+    }
+
+    .chatRoot::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .chatRoot::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .chatRoot::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 3px;
+    }
+
+    .chatRoot::-webkit-scrollbar-thumb:hover {
+        background: rgba(0, 0, 0, 0.3);
+    }
+
+    .chatRootWithHistory {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .chatContainer {
+        max-height: none;
+        flex: 0 0 auto;
+    }
+
+    .chatAnalysisPanel {
+        margin-left: 1.5rem;
+        margin-right: 1.5rem;
+        margin-top: 1rem;
+        max-height: none; /* let panel be natural height; chatRoot handles overall scroll */
+        max-width: 100%; /* allow full width when stacked vertically */
+        overflow-y: visible; /* don't clip — parent chatRoot scrolls */
+        flex: 0 0 auto;
+    }
+
+    .chatMessageStream {
+        min-width: 0;
+        max-height: none;
+    }
+
+    .chatMessageGpt {
+        min-width: 0;
+    }
+}
+
+@media (min-width: 992px) {
+    .container {
+        margin-top: 1.25rem;
+    }
+
+    .chatAnalysisPanel {
+        min-width: 22rem; /* keep citations/supporting content panel from being too narrow */
+    }
+
+    .chatEmptyState {
+        padding-top: 3.75rem;
+    }
+
+    .chatEmptyStateTitle {
+        font-size: 2rem;
+    }
+
+    .chatInput {
+        padding: 0.75rem 1.5rem 1.5rem;
+    }
+
+    .commandsSplitContainer {
+        padding-left: 1rem;
+    }
+
+    .commandsContainer {
+        padding-left: 0rem;
+        padding-right: 0rem;
+    }
+
+    .commandButton {
+        margin-right: 1.25rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .chatMessageGpt {
+        max-width: 80%;
+        min-width: 31.25rem;
+    }
+}

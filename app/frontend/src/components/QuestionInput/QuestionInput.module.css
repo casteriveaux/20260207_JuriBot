@@ -1,0 +1,49 @@
+.questionInputContainer {
+    border-radius: 0.5rem;
+    box-shadow:
+        0px 0.5rem 1rem rgba(0, 0, 0, 0.14),
+        0px 0px 0.125rem rgba(0, 0, 0, 0.12);
+    width: 100%;
+    padding: 0.8rem;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.questionInputTextArea {
+    width: 100%;
+    line-height: 2.5rem;
+    max-height: 18rem;
+    overflow-y: auto;
+}
+
+/* Theme-aware text and placeholder (Fluent TextField and any inner input/textarea) */
+.questionInputContainer :global(.ms-TextField-field),
+.questionInputContainer :global(.ms-TextField-fieldGroup) {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+}
+.questionInputContainer :global(.ms-TextField-field)::placeholder {
+    color: var(--input-placeholder);
+}
+.questionInputContainer :global(input),
+.questionInputContainer :global(textarea) {
+    color: var(--text-primary) !important;
+    background: transparent !important;
+}
+.questionInputContainer :global(input)::placeholder,
+.questionInputContainer :global(textarea)::placeholder {
+    color: var(--input-placeholder) !important;
+}
+
+.questionInputButtonsContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+@media (min-width: 992px) {
+    .questionInputContainer {
+        /* Allow the container to grow; text area will scroll instead */
+    }
+}
